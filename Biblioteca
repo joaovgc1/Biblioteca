@@ -1,0 +1,70 @@
+lista_livros = []
+
+def cadastro_livros():
+   nome_livro = input("Digite o nome do livro:")
+   nome_autor =  input("Digite o nome do autor:")
+   livro = [nome_livro, nome_autor, "Disponível"]
+   lista_livros.append(livro)
+
+def listar_livros():
+  if lista_livros == []:
+   print("Não tem livros cadastrados")
+  for livro in lista_livros:
+    print("__________________________________________________________________________________________________________")
+    print("Nome:", livro[0])
+    print("Autor:", livro[1])
+    print("Disponibilidade:", livro[2])
+    print("__________________________________________________________________________________________________________")
+
+def emprestimo_livros():
+  nome_livro = input("Digite o nome do livro que deseja:")
+  for livro in lista_livros:
+    if livro[0] == nome_livro:
+      if livro[2] == "Disponível":
+        confirmaçao = input("Deseja fazer o empréstimo desse livro?(Sim/Não):").lower()
+        if confirmaçao == "sim":
+          livro[2] = "Emprestado"
+          print("Livro emprestado com sucesso!")
+        else:
+          print("Empréstimo cancelado")
+      else:
+        print("Livro não disponível")
+
+def devoluçao_livros():
+  nome_livro = input("Digite o nome do livro que deseja devolver:")
+  encontrado = False
+  for livro in lista_livros:
+    if livro [0] == nome_livro:
+      encontrado = True
+      if livro[2] == "Emprestado":
+       livro[2] = "Disponível"
+       print("Livro devolvido com sucesso!")
+      else:
+       print("Esse livro já está disponível na biblioteca")
+      break
+    if not encontrado:
+      print("Livro não encontrado")
+#_________________ MENU PRINCIPAL ___________________
+while True:
+  print("__________Biblioteca__________")
+  print("1.Cadastrar livros")
+  print("2.Lista de livros")
+  print("3.Pegar livro empretado")
+  print("4.Devolver livro")
+  print("5.Sair")
+  opçao = input("Escolha uma opção:")
+#numeros estao entre aspas pois todo input retorna como string
+  if opçao == "1":
+    cadastro_livros()
+  elif opçao == "2":
+    listar_livros()
+  elif opçao == "3":
+    emprestimo_livros()
+  elif opçao == "4":
+    devoluçao_livros()
+  elif opçao == "5":
+    print("Sair")
+    break
+  else:
+    print("Opção invalida")
+    
